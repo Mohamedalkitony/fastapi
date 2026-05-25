@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اليوم الوطني لتقنية المعلومات | التسجيل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-glow: #00ff87;
+            --secondary-glow: #60efff;
+            --bg-color: #0a0f1d;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --text-color: #ffffff;
+            --whatsapp-green: #25D366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* تأثير الخلفية المتحركة */
+        .bg-animate {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #142342 0%, #0a0f1d 100%);
+            overflow: hidden;
+        }
+
+        .circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .circles li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(96, 239, 255, 0.1);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+
+        /* إعدادات الكرت الزجاجي الفاخر */
+        .container {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 40px;
+            width: 90%;
+            max-width: 480px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 
+                        inset 0 0 20px rgba(96, 239, 255, 0.05);
+            animation: fadeIn 1s ease-out;
+            position: relative;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-glow), var(--secondary-glow));
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+        }
+
+        /* الشعار والترويسة */
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .tech-icon {
+            font-size: 3rem;
+            background: linear-gradient(45deg, var(--primary-glow), var(--secondary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite alternate;
+        }
+
+        .header h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.1);
+        }
+
+        .header p {
+            color: #8fa0c0;
+            font-size: 0.95rem;
+        }
+
+        /* الحقول */
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .input-group i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            transition: 0.3s;
+        }
+
+        /* لون خاص بأيقونة الواتساب عند التركيز */
+        .input-group input:focus + .fa-whatsapp {
+            color: var(--whatsapp-green) !important;
+            text-shadow: 0 0 8px var(--whatsapp-green);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 45px 14px 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--secondary-glow);
+            box-shadow: 0 0 15px rgba(96, 239, 255, 0.2);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .input-group input:focus + i {
+            color: var(--secondary-glow);
+            text-shadow: 0 0 8px var(--secondary-glow);
+        }
+
+        /* الزر التفاعلي */
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #00b4db, #00ff87);
+            border: none;
+            border-radius: 12px;
+            color: #050b14;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 20px rgba(0, 255, 135, 0.2);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 255, 135, 0.4);
+            filter: brightness(1.1);
+        }
+
+        /* قسم الرسائل التنبيهية المتطورة */
+        .alert {
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 12px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 8px;
+            font-size: 1rem;
+            animation: slideUp 0.4s ease;
+        }
+
+        .alert-success {
+            background: rgba(0, 255, 135, 0.08);
+            border: 1px solid var(--primary-glow);
+            color: #00ff87;
+            box-shadow: 0 0 15px rgba(0, 255, 135, 0.1);
+        }
+
+        .alert-success i {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        /* الأنيميشنس (Animations) */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 2px var(--secondary-glow)); }
+            100% { transform: scale(1.05); filter: drop-shadow(0 0 12px var(--secondary-glow)); }
+        }
+
+        @keyframes animate {
+            0%{ transform: translateY(0) rotate(0deg); opacity: 1; border-radius: 0; }
+            100%{ transform: translateY(-1000px) rotate(720deg); opacity: 0; border-radius: 50%; }
+        }
+
+        .circles li:nth-child(1){ left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .circles li:nth-child(2){ left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .circles li:nth-child(3){ left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+        .circles li:nth-child(4){ left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .circles li:nth-child(5){ left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .circles li:nth-child(6){ left: 85%; width: 110px; height: 110px; animation-delay: 3s; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animate">
+        <ul class="circles">
+            <li></li><li></li><li></li><li></li><li></li><li></li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="tech-icon">
+                <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <h1>اليوم الوطني لتقنية المعلومات</h1>
+            <p>سجل بياناتك للمشاركة في الحدث التقني الأكبر</p>
+        </div>
+
+        <form id="registerForm">
+            <div class="input-group">
+                <input type="text" id="name" placeholder="الاسم الكامل" required>
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="input-group">
+                <input type="tel" id="phone" placeholder="رقم الواتساب (مثل 0920000000)" required>
+                <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">
+                <span>إرسال البيانات</span>
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </form>
+
+        <div class="alert alert-success" id="successAlert">
+            <i class="fa-solid fa-circle-check"></i>
+            <div id="alertMessage"></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const submitBtn = document.getElementById('submitBtn');
+            const successAlert = document.getElementById('successAlert');
+            const alertMessage = document.getElementById('alertMessage');
+            
+            submitBtn.style.opacity = '0.7';
+            submitBtn.innerHTML = `<span>جاري المعالجة الرقمية...</span> <i class="fa-solid fa-spinner fa-spin"></i>`;
+
+            try {
+                const response = await fetch('/add-person/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ name: name, phone: phone })
+                });
+
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    // إظهار رسالة النجاح النصية الصافية كما طلبت
+                    successAlert.style.display = 'flex';
+                    alertMessage.innerHTML = `<div>تم تسجيل بياناتك بنجاح في المنظومة !</div>`;
+                    
+                    document.getElementById('registerForm').reset();
+                }
+            } catch (error) {
+                alert("حدث خطأ أثناء الاتصال بالسيرفر، تأكد أن FastAPI يعمل.");
+            } finally {
+                submitBtn.style.opacity = '1';
+                submitBtn.innerHTML = `<span>إرسال البيانات</span> <i class="fa-solid fa-paper-plane"></i>`;
+            }
+        });
+    </script>
+</body>
+</html>
